@@ -2,6 +2,8 @@ export type DeletePromptBehavior = 'always' | 'orphan-only' | 'never';
 
 export interface SmartImageRenamerSettings {
 	suffixMode: 'sequential' | 'timestamp';
+	/** Sequential mode: give the first image the bare note name, number the rest from 1. */
+	sequentialSkipFirstNumber: boolean;
 	timestampFormat: string;
 	/**
 	 * When enabled, filenames are converted to a URL-friendly format:
@@ -34,6 +36,7 @@ export interface SmartImageRenamerSettings {
 
 export const DEFAULT_SETTINGS: SmartImageRenamerSettings = {
 	suffixMode: 'sequential',
+	sequentialSkipFirstNumber: false,
 	timestampFormat: 'YYYYMMDD-HHmmss',
 	aggressiveSanitization: false,
 	autoRenameOnCreate: true,

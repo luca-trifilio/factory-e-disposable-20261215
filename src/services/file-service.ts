@@ -83,6 +83,11 @@ export class FileService {
 			}
 		} else {
 			// Sequential mode
+			if (this.settings.sequentialSkipFirstNumber) {
+				const bare = `${baseName}.${extension}`;
+				filePath = folderPath ? `${folderPath}/${bare}` : bare;
+				if (!this.app.vault.getAbstractFileByPath(filePath)) return filePath;
+			}
 			let n = 1;
 			while (true) {
 				const fileName = `${baseName} ${n}.${extension}`;
